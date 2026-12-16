@@ -55,7 +55,7 @@ Jogo diário e gratuito de adivinhação de palavras de 5 letras em português, 
 
 ## Versão atual
 
-1.0.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
+1.1.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Este projeto foi criado com Urdume
 
