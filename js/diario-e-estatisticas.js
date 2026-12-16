@@ -155,14 +155,18 @@
 
   /**
    * Gera texto compartilhável sem revelar a palavra secreta.
-   * @param {{ modo?: "dia" | "livre", numeroDia?: number, avaliacoes: string[][], venceu: boolean }} dados
+   * @param {{ modo?: "dia" | "livre", numeroDia?: number, nomeTema?: string, avaliacoes: string[][], venceu: boolean }} dados
    * @returns {string}
    */
   function gerarTextoCompartilhamento(dados) {
     const placar = dados.venceu ? String(dados.avaliacoes.length) : "X";
+    const nomeTema =
+      typeof dados.nomeTema === "string" ? dados.nomeTema.trim() : "";
     const titulo =
       dados.modo === "livre"
-        ? "Palavra Secreta (Livre)"
+        ? nomeTema
+          ? `Palavra Secreta (Livre · ${nomeTema})`
+          : "Palavra Secreta (Livre)"
         : `Palavra Secreta #${dados.numeroDia}`;
     const cabecalho = `${titulo} ${placar}/6`;
     const linhas = (dados.avaliacoes || []).map((linha) =>
