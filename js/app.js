@@ -1,7 +1,11 @@
 (function () {
   "use strict";
 
-  const { PALAVRAS_SECRETAS, PALAVRAS_ACEITAS } = window.ListaPalavras;
+  const {
+    PALAVRAS_SECRETAS,
+    PALAVRAS_ACEITAS,
+    LISTAS_TEMATICAS = []
+  } = window.ListaPalavras;
   const {
     TAMANHO_PALAVRA,
     MAX_TENTATIVAS,
@@ -49,7 +53,8 @@
   };
 
   let modoAtual = "dia";
-  let ultimaLivre = "";
+  let temaLivreAtual = "todas";
+  const ultimaLivrePorTema = {};
   let virouDiaAoConcluir = false;
 
   const estadoDia = {
@@ -67,6 +72,7 @@
 
   const estadoLivre = {
     palavraSecreta: "",
+    temaNome: "",
     tentativas: [],
     avaliacoes: [],
     digitacaoAtual: "",
@@ -80,6 +86,7 @@
 
   const elTabDia = document.getElementById("tab-dia");
   const elTabLivre = document.getElementById("tab-livre");
+  const elSeletorTemas = document.getElementById("seletor-temas");
   const elTabuleiro = document.getElementById("tabuleiro");
   const elTeclado = document.getElementById("teclado");
   const elEstadoTexto = document.getElementById("estado-texto");
@@ -220,20 +227,72 @@
     }
   }
 
+  function obterTemaLivreAtivo() {
+    if (temaLivreAtual === "todas") return null;
+    const encontrado = LISTAS_TEMATICAS.find((t) => t.id === temaLivreAtual);
+    if (!encontrado) {
+      temaLivreAtual = "todas";
+      return null;
+    }
+    return encontrado;
+  }
+
   function iniciarLivre() {
+    const tema = obterTemaLivreAtivo();
+    const chaveTema = tema ? tema.id : "todas";
+    const listaBase = tema ? tema.palavras : PALAVRAS_SECRETAS;
     const novaPalavra = sortearPalavraLivre(
-      PALAVRAS_SECRETAS,
+      listaBase,
       estadoDia.palavraSecreta,
-      ultimaLivre
+      ultimaLivrePorTema[chaveTema] || ""
     );
-    ultimaLivre = novaPalavra;
+    ultimaLivrePorTema[chaveTema] = novaPalavra;
     estadoLivre.palavraSecreta = novaPalavra;
+    estadoLivre.temaNome = tema ? tema.nome : "";
     estadoLivre.tentativas = [];
     estadoLivre.avaliacoes = [];
     estadoLivre.digitacaoAtual = "";
     estadoLivre.estadoTeclado = {};
     estadoLivre.encerrada = false;
     estadoLivre.venceu = false;
+  }
+
+  function selecionarTemaLivre(idTema) {
+    const valido =
+      idTema === "todas" || LISTAS_TEMATICAS.some((t) => t.id === idTema);
+    const proximo = valido ? idTema : "todas";
+    if (proximo === temaLivreAtual && estadoLivre.palavraSecreta) {
+      return;
+    }
+    temaLivreAtual = proximo;
+    iniciarLivre();
+    ocultarAviso();
+    atualizarBannerResultado();
+    renderizarTudo();
+  }
+
+  function renderizarSeletorTemas() {
+    if (!elSeletorTemas) return;
+    elSeletorTemas.hidden = modoAtual !== "livre";
+    if (modoAtual !== "livre") return;
+
+    elSeletorTemas.innerHTML = "";
+    const opcoes = [{ id: "todas", nome: "Todas" }].concat(
+      LISTAS_TEMATICAS.map((t) => ({ id: t.id, nome: t.nome }))
+    );
+
+    for (const opcao of opcoes) {
+      const btn = document.createElement("button");
+      const ativo = opcao.id === temaLivreAtual;
+      btn.type = "button";
+      btn.className = "chip-tema" + (ativo ? " chip-tema-ativo" : "");
+      btn.setAttribute("aria-pressed", ativo ? "true" : "false");
+      btn.textContent = opcao.nome;
+      btn.addEventListener("click", function () {
+        selecionarTemaLivre(opcao.id);
+      });
+      elSeletorTemas.appendChild(btn);
+    }
   }
 
   function alternarModo(novoModo) {
@@ -518,18 +577,22 @@
           prefixo + "Tentativa " + (estado.tentativas.length + 1) + " de " + MAX_TENTATIVAS;
       }
     } else {
+      const rotuloLivre = estado.temaNome
+        ? "Partida livre (" + estado.temaNome + ")"
+        : "Partida livre";
       if (estado.encerrada) {
         elEstadoTexto.textContent = estado.venceu
-          ? "Partida livre · Vitória em " + estado.tentativas.length + " de " + MAX_TENTATIVAS
-          : "Partida livre · 6 de 6 tentativas";
+          ? rotuloLivre + " · Vitória em " + estado.tentativas.length + " de " + MAX_TENTATIVAS
+          : rotuloLivre + " · 6 de 6 tentativas";
       } else {
         elEstadoTexto.textContent =
-          "Partida livre · Tentativa " + (estado.tentativas.length + 1) + " de " + MAX_TENTATIVAS;
+          rotuloLivre + " · Tentativa " + (estado.tentativas.length + 1) + " de " + MAX_TENTATIVAS;
       }
     }
   }
 
   function renderizarTudo() {
+    renderizarSeletorTemas();
     renderizarEstadoTexto();
     renderizarTabuleiro();
     renderizarTeclado();
@@ -582,7 +645,9 @@
       elFimSeloTexto.textContent =
         modoAtual === "dia"
           ? "Palavra do dia #" + estado.numeroDia + " concluída"
-          : "Partida livre concluída";
+          : estadoLivre.temaNome
+            ? "Partida livre (" + estadoLivre.temaNome + ") concluída"
+            : "Partida livre concluída";
       elTituloFim.textContent = estado.venceu
         ? "Você acertou em " + estado.tentativas.length + (estado.tentativas.length === 1 ? " tentativa!" : " tentativas!")
         : "A palavra era " + estado.palavraSecreta;
@@ -660,6 +725,7 @@
     const texto = gerarTextoCompartilhamento({
       modo: modoAtual,
       numeroDia: estadoDia.numeroDia,
+      nomeTema: modoAtual === "livre" ? estadoLivre.temaNome : "",
       avaliacoes: estado.avaliacoes,
       venceu: estado.venceu
     });

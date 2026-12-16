@@ -16,7 +16,7 @@ Jogo diário e gratuito de adivinhação de palavras de 5 letras em português, 
 - **Como jogar:** exibe regras e exemplos de dicas na primeira visita e permite consulta a qualquer momento sem perder a partida em andamento.
 - **Palavra do dia:** desafio diário igual para todos na mesma data local, com contagem regressiva até a próxima palavra.
 - **Estatísticas e compartilhamento:** registra partidas, vitórias, sequência atual, maior sequência e distribuição por tentativas no próprio navegador, com cópia do resultado sem revelar a palavra secreta.
-- **Retomada automática e partidas livres:** retoma a partida do dia de onde parou ao reabrir o jogo, permite concluir partidas iniciadas antes da meia-noite e oferece partidas livres ilimitadas sem alterar as estatísticas diárias.
+- **Retomada automática, partidas livres e listas temáticas:** retoma a partida do dia de onde parou ao reabrir o jogo, permite concluir partidas iniciadas antes da meia-noite e oferece partidas livres ilimitadas (com opção geral ou 6 listas temáticas curadas: Animais, Natureza e Ciências, Lugares e Geografia, Alimentos e Culinária, Tecnologia e Programação) sem alterar as estatísticas diárias.
 - **Temas claro, escuro e alto contraste:** segue a preferência do aparelho na primeira visita e permite alternar entre os três modos mantendo sinais visuais em todas as dicas.
 
 ## Tecnologias

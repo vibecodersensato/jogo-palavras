@@ -4,6 +4,10 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ## [Não lançado]
 
+### Adicionado
+
+- Seletor de listas temáticas curadas de 5 letras no modo Partida livre (Todas, Animais, Natureza e Ciências, Lugares e Geografia, Alimentos e Culinária, Tecnologia e Programação), com aceitação de palpites do acervo geral e indicação do tema no texto compartilhado.
+
 ## [1.0.0] - 2026-12-13
 
 ### Adicionado

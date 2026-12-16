@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { PALAVRAS_SECRETAS } = require("../js/lista-palavras.js");
+const { PALAVRAS_SECRETAS, LISTAS_TEMATICAS } = require("../js/lista-palavras.js");
 const {
   calcularNumeroDia,
   obterPalavraDoDia,
@@ -86,6 +86,31 @@ test("gera texto compartilhável sem revelar a palavra secreta", () => {
     avaliacoes: [["certa", "certa", "certa", "certa", "certa"]]
   });
   assert.equal(textoLivre, "Palavra Secreta (Livre) 1/6\n\n🟩🟩🟩🟩🟩");
+
+  const textoTematicoVitoria = gerarTextoCompartilhamento({
+    modo: "livre",
+    nomeTema: "Animais",
+    venceu: true,
+    avaliacoes: [
+      ["nao_existe", "outro_lugar", "nao_existe", "certa", "nao_existe"],
+      ["certa", "certa", "certa", "certa", "certa"]
+    ]
+  });
+  assert.equal(
+    textoTematicoVitoria,
+    "Palavra Secreta (Livre · Animais) 2/6\n\n⬛🟨⬛🟩⬛\n🟩🟩🟩🟩🟩"
+  );
+
+  const textoTematicoDerrota = gerarTextoCompartilhamento({
+    modo: "livre",
+    nomeTema: "Programação",
+    venceu: false,
+    avaliacoes: [["nao_existe", "nao_existe", "nao_existe", "nao_existe", "nao_existe"]]
+  });
+  assert.equal(
+    textoTematicoDerrota,
+    "Palavra Secreta (Livre · Programação) X/6\n\n⬛⬛⬛⬛⬛"
+  );
 });
 
 test("sorteia palavra livre evitando a palavra do dia e a anterior", () => {
@@ -93,5 +118,16 @@ test("sorteia palavra livre evitando a palavra do dia e a anterior", () => {
   for (let i = 0; i < 20; i++) {
     const escolhida = sortearPalavraLivre(miniLista, "CARRO", "TERRA");
     assert.equal(escolhida, "LIVRO");
+  }
+});
+
+test("sorteia palavra dentro de uma lista temática sem repetir a anterior", () => {
+  const temaProg = LISTAS_TEMATICAS.find((t) => t.id === "programacao");
+  assert.ok(temaProg);
+  const anterior = temaProg.palavras[0];
+  for (let i = 0; i < 30; i++) {
+    const sorteada = sortearPalavraLivre(temaProg.palavras, "", anterior);
+    assert.ok(temaProg.palavras.includes(sorteada));
+    assert.notEqual(sorteada, anterior);
   }
 });

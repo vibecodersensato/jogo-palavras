@@ -471,16 +471,123 @@
     "VOVÓS", "VOZES", "XALES", "ZELOS", "ZEROS", "ZONAS"
   ];
 
+  const LISTAS_TEMATICAS_BRUTAS = [
+    {
+      id: "animais",
+      nome: "Animais",
+      palavras: [
+        "ÁGUIA", "ARARA", "ASNOS", "ATUNS", "BICHO", "BISÃO", "CABRA", "CERVO",
+        "CISNE", "COBRA", "CORVO", "CUÍCA", "FURÃO", "GAMBÁ", "GANSO", "GARÇA",
+        "GATOS", "GRILO", "HIENA", "LEÕES", "LESMA", "LHAMA", "LOBOS", "LULAS",
+        "MOSCA", "OSTRA", "PANDA", "PATOS", "PAVÃO", "PEIXE", "POLVO", "POMBA",
+        "PORCO", "POTRO", "PULGA", "RATOS", "SABIÁ", "SAPOS", "TIGRE", "TOURO",
+        "TRUTA", "URSOS", "URUBU", "VACAS", "VESPA", "ZEBRA"
+      ]
+    },
+    {
+      id: "natureza",
+      nome: "Natureza e Ciências",
+      palavras: [
+        "ÁGUAS", "ÁTOMO", "AREIA", "ASTRO", "BIOMA", "BROTO", "CAULE", "CHUVA",
+        "CLIMA", "CORAL", "DELTA", "DUNAS", "FAUNA", "FLORA", "FOLHA", "FONTE",
+        "FUSÃO", "GASES", "GEADA", "GENES", "GRUTA", "ILHAS", "LAGOS", "LARVA",
+        "LESTE", "LUNAR", "MAGMA", "MARÉS", "MATAS", "METAL", "MUSGO", "NEVAR",
+        "NÉVOA", "NINHO", "NORTE", "NUVEM", "OÁSIS", "OESTE", "ONDAS", "ÓXIDO",
+        "PEDRA", "PINHO", "PLUMA", "POLAR", "PRADO", "RAIOS", "ROCHA", "SEIVA",
+        "SELVA", "SERRA", "SISMO", "SOLAR", "SOLOS", "TREVO", "TUFÃO", "VÁCUO",
+        "VAPOR", "VENTO", "VERÃO"
+      ]
+    },
+    {
+      id: "lugares",
+      nome: "Lugares e Geografia",
+      palavras: [
+        "ALPES", "ANGRA", "ARENA", "ÁTRIO", "BACIA", "BAURU", "BEIRA", "BORDA",
+        "CAMPO", "CANAL", "CHILE", "CHINA", "COSTA", "EGITO", "FEIRA", "FORTE",
+        "GOLFO", "GRUTA", "HAITI", "ILHAS", "ÍNDIA", "JAPÃO", "LAGOA", "LESTE",
+        "LUGAR", "MAPAS", "MINAS", "MONTE", "MORRO", "MUNDO", "MUSEU", "NAÇÃO",
+        "NORTE", "OÁSIS", "OESTE", "PALCO", "PÁTIO", "PISTA", "PLATÔ", "PONTE",
+        "PORÃO", "PORTO", "PRAÇA", "PRADO", "PRAIA", "REINO", "ROTAS", "RUELA",
+        "RURAL", "SALÃO", "SELVA", "SERRA", "SÍTIO", "SUÍÇA", "TORRE", "TÚNEL",
+        "VALES", "VIELA", "VILAS", "ZONAS"
+      ]
+    },
+    {
+      id: "alimentos",
+      nome: "Alimentos e Culinária",
+      palavras: [
+        "AMORA", "ARROZ", "AVEIA", "AVELÃ", "BANHA", "BAURU", "BOLOS", "CACAU",
+        "CAFÉS", "CALDO", "CARNE", "COCOS", "COUVE", "CREME", "CURRY", "DOCES",
+        "FIGOS", "FILÉS", "FRUTA", "FUBÁS", "GEMAS", "GRÃOS", "LEITE", "LIMÃO",
+        "LOMBO", "MAÇÃS", "MALTE", "MAMÃO", "MANGA", "MASSA", "MELÃO", "MENTA",
+        "MILHO", "MOLHO", "NOZES", "OLIVA", "PASTA", "PERAS", "PIZZA", "POLPA",
+        "PRATO", "PUDIM", "RAÇÃO", "ROSCA", "SABOR", "SALSA", "SOPAS", "SUCOS",
+        "TORTA", "TRIGO", "VINHO"
+      ]
+    },
+    {
+      id: "tecnologia",
+      nome: "Tecnologia",
+      palavras: [
+        "ÁUDIO", "BANDA", "CABOS", "CAMPO", "CHIPS", "CLICA", "CLONE", "CONTA",
+        "DADOS", "DISCO", "DRIVE", "DRONE", "EMAIL", "FIBRA", "FONTE", "FOTOS",
+        "ÍCONE", "LASER", "LINKS", "LINUX", "LOGIN", "MÍDIA", "MODEM", "MOUSE",
+        "NUVEM", "PASTA", "PIXEL", "PLACA", "PORTA", "RADAR", "RÁDIO", "REDES",
+        "ROBÔS", "SENHA", "SINAL", "SITES", "SONDA", "TECLA", "TELÃO", "TELAS",
+        "TOKEN", "TOUCH", "TURBO", "USINA", "VÍDEO", "VISOR", "XEROX"
+      ]
+    },
+    {
+      id: "programacao",
+      nome: "Programação",
+      palavras: [
+        "ARRAY", "ASYNC", "AWAIT", "BLOCO", "BREAK", "BUILD", "BYTES", "CACHE",
+        "CAMPO", "CASES", "CATCH", "CHAVE", "CLASS", "CLONE", "COBOL", "CONST",
+        "DADOS", "DEBUG", "ERROS", "FALHA", "FETCH", "FILAS", "FINAL", "FLOAT",
+        "FLUXO", "FORKS", "INDEX", "INPUT", "ITENS", "LAÇOS", "LINHA", "LINUX",
+        "LISTA", "LOGIN", "LOOPS", "MAPAS", "MERGE", "NODES", "PATCH", "PILHA",
+        "PIPES", "PROVA", "PROXY", "QUEUE", "RAMOS", "REACT", "REDES", "REGRA",
+        "ROTAS", "SCALA", "SHELL", "STACK", "SUPER", "SWIFT", "TESTE", "TEXTO",
+        "THROW", "TIPOS", "TOKEN", "VALOR", "VETOR", "WHILE", "YIELD"
+      ]
+    }
+  ];
+
+  const REGEX_CINCO = /^[A-ZÁÀÂÃÉÈÊÍÏÓÔÕÖÚÜÇ]{5}$/;
+
+  const LISTAS_TEMATICAS = LISTAS_TEMATICAS_BRUTAS.map((tema) => {
+    const unicas = [];
+    const vistas = new Set();
+    for (const p of tema.palavras) {
+      const u = p.trim().toUpperCase();
+      if (REGEX_CINCO.test(u) && !vistas.has(u)) {
+        vistas.add(u);
+        unicas.push(u);
+      }
+    }
+    return {
+      id: tema.id,
+      nome: tema.nome,
+      palavras: unicas
+    };
+  });
+
   const CONJUNTO_ACEITAS = new Set(LIMPA_SECRETA);
   for (const p of ACEITAS_EXTRAS) {
     const u = p.trim().toUpperCase();
-    if (/^[A-ZÁÀÂÃÉÈÊÍÏÓÔÕÖÚÜÇ]{5}$/.test(u)) {
+    if (REGEX_CINCO.test(u)) {
       CONJUNTO_ACEITAS.add(u);
+    }
+  }
+  for (const tema of LISTAS_TEMATICAS) {
+    for (const p of tema.palavras) {
+      CONJUNTO_ACEITAS.add(p);
     }
   }
 
   return {
     PALAVRAS_SECRETAS: LIMPA_SECRETA,
-    PALAVRAS_ACEITAS: Array.from(CONJUNTO_ACEITAS)
+    PALAVRAS_ACEITAS: Array.from(CONJUNTO_ACEITAS),
+    LISTAS_TEMATICAS
   };
 });
