@@ -6,6 +6,7 @@ Jogo diário e gratuito de adivinhação de palavras de 5 letras em português, 
 
 - **Jogadores casuais:** pessoas que gostam de passatempos rápidos com palavras em português para jogar diariamente e comparar resultados com amigos.
 - **Professores de português:** docentes que buscam uma atividade rápida de vocabulário para usar em sala de aula sem exigir cadastro dos alunos.
+- **Alunos e estudantes:** pessoas que praticam vocabulário e ortografia em sala de aula ou fora dela de forma imediata e sem cadastro.
 
 ## Funcionalidades
 
