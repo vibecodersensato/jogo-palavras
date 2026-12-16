@@ -1,0 +1,23 @@
+# Secrets
+.env*
+!.env.example
+
+# Operating system and logs
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+*.log
+
+# Stack: site estático (HTML, CSS e JavaScript puros)
+# Sem arquivos gerados ou dependências locais específicas desta stack.
+
+# Local tooling, never published
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.agents/
+.claude/
+.cursor/
+.codex/

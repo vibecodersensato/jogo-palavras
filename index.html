@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palavra Secreta</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/lista-palavras.js" defer></script>
+  <script src="js/jogo-regras.js" defer></script>
+  <script src="js/diario-e-estatisticas.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="pagina">
+    <header class="cabecalho">
+      <div class="cabecalho-lado">
+        <button id="btn-como-jogar" class="btn-icone" type="button" aria-label="Como jogar">
+          <span class="material-symbols-outlined" aria-hidden="true">help</span>
+        </button>
+      </div>
+
+      <div class="marca">
+        <img src="assets/logo.png" alt="" class="marca-logo" width="32" height="32">
+        <h1 class="marca-titulo">Palavra Secreta</h1>
+      </div>
+
+      <div class="cabecalho-lado cabecalho-direita">
+        <button id="btn-estatisticas" class="btn-icone" type="button" aria-label="Estatísticas">
+          <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+        </button>
+        <button id="btn-tema" class="btn-icone" type="button" aria-label="Alternar tema">
+          <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="barra-estado" aria-label="Modo e estado da partida">
+      <div role="tablist" aria-label="Escolha o modo de jogo" class="abas-modo">
+        <button role="tab" id="tab-dia" class="aba-modo aba-ativa" type="button" aria-selected="true" tabindex="0">Palavra do dia</button>
+        <button role="tab" id="tab-livre" class="aba-modo" type="button" aria-selected="false" tabindex="-1">Partida livre</button>
+      </div>
+      <p id="estado-texto" class="estado-texto">Tentativa 1 de 6</p>
+      <div id="aviso-jogo" class="aviso-erro" role="alert" hidden>
+        <span class="material-symbols-outlined aviso-icone" aria-hidden="true">error</span>
+        <span id="aviso-texto"></span>
+      </div>
+      <div id="resultado-jogo" class="aviso-resultado" role="status" hidden>
+        <span class="material-symbols-outlined aviso-icone" aria-hidden="true" id="resultado-icone">check_circle</span>
+        <span id="resultado-texto"></span>
+        <button id="btn-ver-resumo" class="btn-primario btn-compacto" type="button">Ver estatísticas</button>
+      </div>
+    </section>
+
+    <main class="area-tabuleiro">
+      <div id="tabuleiro" class="tabuleiro" aria-label="Grade de tentativas"></div>
+    </main>
+
+    <section class="area-teclado" aria-label="Teclado do jogo">
+      <div id="teclado" class="teclado"></div>
+    </section>
+  </div>
+
+  <div id="modal-como-jogar" class="modal-sobreposicao" role="dialog" aria-modal="true" aria-labelledby="titulo-como-jogar" hidden>
+    <article class="modal-cartao">
+      <header class="modal-cabecalho">
+        <div>
+          <h2 id="titulo-como-jogar" class="modal-titulo">Como jogar</h2>
+          <p class="modal-subtitulo">Você pode abrir estas regras a qualquer momento pelo botão de ajuda.</p>
+        </div>
+        <button id="btn-fechar-regras" class="btn-icone" type="button" aria-label="Fechar regras">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <ol class="regras-lista">
+        <li>Descubra a palavra secreta de 5 letras em até 6 tentativas.</li>
+        <li>Cada tentativa deve ser uma palavra válida da lista de palavras.</li>
+        <li>Após confirmar, cada letra mostra uma dica pela cor e por um sinal.</li>
+      </ol>
+
+      <section class="exemplos-secao" aria-label="Exemplos de dicas">
+        <h3 class="exemplos-titulo">Exemplos de dicas</h3>
+
+        <div class="exemplo-bloco">
+          <div class="exemplo-linha" aria-hidden="true">
+            <div class="peca peca-exemplo peca-certa">
+              <span>M</span>
+              <span class="material-symbols-outlined peca-sinal">check</span>
+            </div>
+            <div class="peca peca-exemplo">U</div>
+            <div class="peca peca-exemplo">S</div>
+            <div class="peca peca-exemplo">E</div>
+            <div class="peca peca-exemplo">U</div>
+          </div>
+          <p class="exemplo-legenda"><strong>M</strong> está na palavra e <strong>certa no lugar</strong> (sinal ✓).</p>
+        </div>
+
+        <div class="exemplo-bloco">
+          <div class="exemplo-linha" aria-hidden="true">
+            <div class="peca peca-exemplo">P</div>
+            <div class="peca peca-exemplo">R</div>
+            <div class="peca peca-exemplo peca-outro-lugar">
+              <span>A</span>
+              <span class="material-symbols-outlined peca-sinal">radio_button_unchecked</span>
+            </div>
+            <div class="peca peca-exemplo">T</div>
+            <div class="peca peca-exemplo">O</div>
+          </div>
+          <p class="exemplo-legenda"><strong>A</strong> existe na palavra, mas <strong>em outro lugar</strong> (sinal ○).</p>
+        </div>
+
+        <div class="exemplo-bloco">
+          <div class="exemplo-linha" aria-hidden="true">
+            <div class="peca peca-exemplo">L</div>
+            <div class="peca peca-exemplo">I</div>
+            <div class="peca peca-exemplo peca-nao-existe">
+              <span>V</span>
+              <span class="material-symbols-outlined peca-sinal">close</span>
+            </div>
+            <div class="peca peca-exemplo">R</div>
+            <div class="peca peca-exemplo">O</div>
+          </div>
+          <p class="exemplo-legenda"><strong>V não existe</strong> na palavra secreta (sinal ×).</p>
+        </div>
+      </section>
+
+      <div class="aviso-info">
+        <span class="material-symbols-outlined aviso-icone" aria-hidden="true">info</span>
+        <p class="aviso-info-texto">Acentos e cedilha não contam. Digite as letras simples normalmente.</p>
+      </div>
+
+      <footer class="modal-rodape">
+        <button id="btn-comecar-jogar" class="btn-primario btn-largura-total" type="button">Começar a jogar</button>
+      </footer>
+    </article>
+  </div>
+
+  <div id="modal-fim-partida" class="modal-sobreposicao" role="dialog" aria-modal="true" aria-labelledby="titulo-fim-partida" hidden>
+    <article class="modal-cartao">
+      <header class="modal-cabecalho">
+        <div>
+          <div id="fim-selo" class="fim-selo" hidden>
+            <span class="material-symbols-outlined aviso-icone" id="fim-selo-icone" aria-hidden="true">check_circle</span>
+            <span id="fim-selo-texto"></span>
+          </div>
+          <h2 id="titulo-fim-partida" class="modal-titulo">Estatísticas</h2>
+        </div>
+        <button id="btn-fechar-fim" class="btn-icone" type="button" aria-label="Fechar resumo">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <section class="grade-estatisticas" aria-label="Estatísticas da palavra do dia">
+        <div class="stat-item">
+          <span id="stat-partidas" class="stat-valor">0</span>
+          <span class="stat-rotulo">Partidas</span>
+        </div>
+        <div class="stat-item">
+          <span id="stat-vitorias" class="stat-valor">0%</span>
+          <span class="stat-rotulo">Vitórias</span>
+        </div>
+        <div class="stat-item">
+          <span id="stat-sequencia" class="stat-valor">0</span>
+          <span class="stat-rotulo">Sequência</span>
+        </div>
+        <div class="stat-item">
+          <span id="stat-maior-sequencia" class="stat-valor">0</span>
+          <span class="stat-rotulo">Maior seq.</span>
+        </div>
+      </section>
+
+      <section class="distribuicao-secao" aria-label="Distribuição de vitórias por tentativa">
+        <h3 class="exemplos-titulo">Em quantas tentativas você venceu</h3>
+        <div id="grafico-distribuicao" class="grafico-distribuicao"></div>
+      </section>
+
+      <div id="secao-compartilhar" class="compartilhar-bloco" hidden>
+        <button id="btn-compartilhar" class="btn-primario btn-largura-total" type="button">
+          <span class="material-symbols-outlined aviso-icone" aria-hidden="true">share</span>
+          <span>Compartilhar resultado</span>
+        </button>
+        <p id="aviso-copiado" class="aviso-copiado" role="status" hidden></p>
+        <textarea id="texto-compartilhar-manual" class="texto-manual" readonly rows="4" hidden aria-label="Texto do resultado para copiar"></textarea>
+      </div>
+
+      <button id="btn-jogar-livre-modal" class="btn-secundario btn-largura-total" type="button">Jogar partida livre</button>
+
+      <p class="contagem-regressiva">
+        Próxima palavra do dia em <strong id="tempo-proxima">00:00:00</strong>
+      </p>
+    </article>
+  </div>
+</body>
+</html>
