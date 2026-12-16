@@ -302,6 +302,50 @@ body {
   background-color: var(--color-primary-container);
 }
 
+.seletor-temas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.chip-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease-out, color var(--motion-fast) ease-out, border-color var(--motion-fast) ease-out;
+}
+
+.chip-tema:hover {
+  background-color: var(--color-surface-high);
+}
+
+.chip-tema:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chip-tema-ativo {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border-color: var(--color-primary);
+}
+
+.chip-tema-ativo:hover {
+  background-color: var(--color-secondary-container);
+}
+
 .estado-texto {
   margin: 0;
   font-size: var(--text-label-sm);
