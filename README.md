@@ -2,6 +2,8 @@
 
 Jogo diário e gratuito de adivinhação de palavras de 5 letras em português, sem anúncios e sem exigência de cadastro.
 
+**[Jogar agora](https://vibecodersensato.github.io/jogo-palavras/)**
+
 ## Para quem é
 
 - **Jogadores casuais:** pessoas que gostam de passatempos rápidos com palavras em português para jogar diariamente e comparar resultados com amigos.
